@@ -118,6 +118,7 @@ export function FlashProvider({ children }: FlashProviderProps) {
                 mt-2 rounded shadow border font-bold flex items-stretch bg-white
                 pointer-events-auto
                 dark:bg-gray-900
+                dark:text-gray-300
                 ${
                   message.level === "success" ?
                     "border-green-600"
