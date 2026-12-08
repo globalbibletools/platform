@@ -16,14 +16,15 @@
           packages = with pkgs; [
             opencode
             nodejs_22
-            typescript-go
-            nodePackages.vscode-langservers-extracted
+            typescript
+            vscode-langservers-extracted
             tailwindcss-language-server
             docker-compose
             docker
             lsof
             postgresql
             tree-sitter
+            herdr
           ];
         };
       }
