@@ -259,6 +259,8 @@ function Input({
           wrap="off"
           className={`
             gloss-input
+            scroll-mt-[calc(var(--heading-height)+var(--translate-nav-h)+80px)]
+            scroll-mb-8
             border shadow-inner outline-0
             px-3 bg-white
             dark:shadow-none dark:bg-gray-900
@@ -286,6 +288,10 @@ function Input({
           onFocus={(e) => {
             const len = e.currentTarget.value.length;
             e.currentTarget.setSelectionRange(len, len);
+            e.currentTarget.scrollIntoView({
+              block: "nearest",
+              inline: "nearest",
+            });
             props.onFocus?.(e);
           }}
           onChange={(e) => {

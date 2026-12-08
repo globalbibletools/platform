@@ -229,7 +229,7 @@ function TranslationRoute() {
       <div className="flex flex-col grow w-full min-h-0 lg:flex-row">
         <div
           key={data.language.code}
-          className="flex flex-col max-h-full min-h-0 gap-8 overflow-auto grow pt-8 pb-24 px-6"
+          className="flex flex-col gap-8 grow pt-8 pb-24 px-6"
         >
           <TranslationReference
             className="mx-2"
