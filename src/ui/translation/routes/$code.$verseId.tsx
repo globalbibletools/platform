@@ -15,6 +15,7 @@ import { useMutation, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import TranslationToolbar, {
   ActionMap,
 } from "../components/TranslationToolbar";
+import TranslationReference from "../components/TranslationReference";
 import Button from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import TranslationSidebar, {
@@ -119,8 +120,7 @@ function TranslationRoute() {
 
   const focusedPhrase = data.phrases.find((ph) => ph.id === focusedPhraseId);
   const sidebarPhrase =
-    data.phrases.find((ph) => ph.id === lastFocusedPhraseId) ??
-    data.phrases[0];
+    data.phrases.find((ph) => ph.id === lastFocusedPhraseId) ?? data.phrases[0];
   const sidebarWord =
     (sidebarPhrase ?
       data.words.find((word) => word.id === sidebarPhrase.wordIds[0])
@@ -231,6 +231,11 @@ function TranslationRoute() {
           key={data.language.code}
           className="flex flex-col max-h-full min-h-0 gap-8 overflow-auto grow pt-8 pb-24 px-6"
         >
+          <TranslationReference
+            className="mx-2"
+            verseId={verseId}
+            language={data.language}
+          />
           <ol
             className={`
                         flex h-fit content-start flex-wrap gap-x-1 gap-y-2
