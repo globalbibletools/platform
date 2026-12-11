@@ -1,5 +1,7 @@
 {
   "name": "platform",
+  "private": true,
+  "license": "MIT-0",
   "type": "module",
   "scripts": {
     "dev": "vite dev",

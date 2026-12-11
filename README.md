@@ -111,3 +111,12 @@ Export an entity relationship diagram for the entire database using the followin
 ```bash
 psql DATABASE_URL -f db/scripts/generate_diagram.sql -o diagram.txt
 ```
+
+## Licenses
+
+The source code for this app is available under the [MIT No Attribution (MIT-0)](https://opensource.org/license/mit-0) license as stated in the [LICENSE](https://github.com/globalbibletools/study-app/blob/main/LICENSE) file.
+
+However, the app also makes use of other resources that are not covered by the MIT-0 license:
+
+- SBL Hebrew/Greek font. Non-commercial use allowed. See the license in the [assets/fonts](https://github.com/globalbibletools/study-app/tree/main/assets/fonts) folder.
+- [UBS Dictionary of Biblical Hebrew/Greek](https://github.com/ubsicap/ubs-open-license/tree/main/dictionaries): [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
