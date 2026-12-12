@@ -114,7 +114,7 @@ export default async function postEmailNotification(req: Request) {
       break;
     }
     case "SubscriptionConfirmation": {
-      childLogger.info("SNS confirmation", { subscribeURL: body.SubscribeURL });
+      childLogger.info({ subscribeURL: body.SubscribeURL }, "SNS confirmation");
       break;
     }
   }
