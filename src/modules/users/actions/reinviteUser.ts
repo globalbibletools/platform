@@ -45,7 +45,7 @@ export const reinviteUserAction = createServerFn({ method: "POST" })
       if (error instanceof UserAlreadyActiveError) {
         logger.error("user already active");
         // TODO: convert to error code
-        throw new Error("user_exists");
+        throw new Error("user_exists", { cause: error });
       }
 
       throw error;

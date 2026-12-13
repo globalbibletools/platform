@@ -36,10 +36,10 @@ export const logIn = createServerFn({ method: "POST" })
     } catch (error) {
       if (error instanceof IncorrectPasswordError) {
         logger.error("incorrect password");
-        throw new Error("Invalid email or password.");
+        throw new Error("Invalid email or password.", { cause: error });
       } else if (error instanceof NotFoundError) {
         logger.error("user not found");
-        throw new Error("Invalid email or password.");
+        throw new Error("Invalid email or password.", { cause: error });
       } else {
         throw error;
       }

@@ -40,7 +40,7 @@ export const requestInterlinearExport = createServerFn({ method: "POST" })
         });
       } catch (error) {
         logger.error({ err: error }, "failed to request export");
-        throw new Error("export_failed");
+        throw new Error("export_failed", { cause: error });
       }
     },
   );
