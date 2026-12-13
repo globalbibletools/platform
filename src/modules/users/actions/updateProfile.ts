@@ -21,7 +21,7 @@ const profileValidationSchema = z
 const policy = new Policy({ authenticated: true });
 
 export const updateProfile = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => {
+  .validator((data: unknown) => {
     if (!(data instanceof FormData)) {
       throw new Error("expected FormData");
     }

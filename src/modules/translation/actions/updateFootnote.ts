@@ -18,7 +18,7 @@ const policy = new Policy({
 });
 
 export const updateFootnoteAction = createServerFn({ method: "POST" })
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([
     createPolicyMiddleware({
       policy,

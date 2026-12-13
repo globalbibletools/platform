@@ -11,7 +11,7 @@ const requestSchema = z.object({
 const policy = new Policy({ authenticated: true });
 
 export const getTranslationLanguage = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .validator((input: unknown) => requestSchema.parse(input))
   .middleware([createPolicyMiddleware({ policy })])
   .handler(async ({ data, context }) => {
     const [languages, currentLanguage] = await Promise.all([

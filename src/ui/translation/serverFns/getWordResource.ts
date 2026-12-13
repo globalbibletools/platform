@@ -12,7 +12,7 @@ interface WordResource {
 }
 
 export const getWordResource = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .validator((input: unknown) => requestSchema.parse(input))
   .handler(async ({ data }) => {
     const result = await query<WordResource>(
       `

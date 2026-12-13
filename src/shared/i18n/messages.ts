@@ -24,7 +24,7 @@ const localeMessagesMap: Record<string, Messages> = {
 const fallbackMessages = localeMessagesMap[defaultLocale.code];
 
 export const fetchLocaleMessages = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => localeMessagesSchema.parse(input))
+  .validator((input: unknown) => localeMessagesSchema.parse(input))
   .handler(({ data }) => {
     return localeMessagesMap[data.localeCode] ?? fallbackMessages;
   });

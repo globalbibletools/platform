@@ -14,7 +14,7 @@ const policy = new Policy({
 });
 
 export const getAIGlossesImportFormData = createServerFn()
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([
     createPolicyMiddleware({
       policy,

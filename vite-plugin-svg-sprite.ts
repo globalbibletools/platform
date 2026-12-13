@@ -3,7 +3,7 @@ import { resolve, join } from "path";
 import type { Plugin, ViteDevServer } from "vite";
 import { createHash } from "crypto";
 
-const ICONS_DIR = resolve(__dirname, "src/assets/icons");
+const ICONS_DIR = resolve(import.meta.dirname, "src/assets/icons");
 
 const VIRTUAL_MODULE_ID = "virtual:icon-sprite-url";
 const RESOLVED_ID = "\0" + VIRTUAL_MODULE_ID;

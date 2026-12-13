@@ -22,7 +22,7 @@ interface PhraseNote {
 }
 
 export const getPhraseNote = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .validator((input: unknown) => requestSchema.parse(input))
   .middleware([createPolicyMiddleware({ policy })])
   .handler(async ({ data }) => {
     const logger = serverActionLogger("getPhraseNote");

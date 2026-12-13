@@ -19,7 +19,7 @@ const requestSchema = z
   });
 
 export const resetPassword = createServerFn({ method: "POST" })
-  .inputValidator((data) => {
+  .validator((data) => {
     if (!(data instanceof FormData)) {
       throw new Error("expected FormData");
     }

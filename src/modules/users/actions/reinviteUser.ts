@@ -15,7 +15,7 @@ const requestSchema = z.object({
 const policy = new Policy({ systemRoles: [Policy.SystemRole.Admin] });
 
 export const reinviteUserAction = createServerFn({ method: "POST" })
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([createPolicyMiddleware({ policy })])
   .handler(async ({ data }) => {
     const logger = serverActionLogger("reinviteUserAction");

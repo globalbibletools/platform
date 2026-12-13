@@ -35,7 +35,7 @@ export function createPolicyMiddleware<PolicyType extends PolicyOptions>({
   languageCodeField?: string;
 }) {
   return createMiddleware({ type: "function" })
-    .inputValidator((x) => x)
+    .validator((x) => x)
     .server(async ({ next, data, serverFnMeta }) => {
       const logger = createLogger({
         serverFn: serverFnMeta?.name,

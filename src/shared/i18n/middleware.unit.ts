@@ -53,6 +53,7 @@ function createRequestMiddlewareTestHarness<
       next: next as RequestServerOptions<TRegister, TMiddlewares>["next"],
       request,
       pathname: new URL(request.url).pathname,
+      handlerType: "router",
       context: context as RequestServerOptions<
         TRegister,
         TMiddlewares

@@ -13,7 +13,7 @@ const policy = new Policy({
 });
 
 export const getInterlinearExportPanelData = createServerFn()
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([
     createPolicyMiddleware({
       policy,

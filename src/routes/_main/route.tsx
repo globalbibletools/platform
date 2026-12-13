@@ -1,4 +1,8 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  ErrorComponentProps,
+  Outlet,
+} from "@tanstack/react-router";
 import Button from "@/components/Button";
 import PrimaryNavigation from "@/shared/ui/PrimaryNavigation";
 import Footer from "@/shared/ui/Footer";
@@ -29,13 +33,7 @@ function RouteComponent() {
   );
 }
 
-function ErrorComponent({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const t = useTranslations("Error");
 
   useEffect(() => {

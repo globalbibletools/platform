@@ -29,7 +29,7 @@ export interface LanguageDashboardBaseData {
 }
 
 export const getLanguageDashboardBaseData = createServerFn()
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([
     createPolicyMiddleware({
       policy,

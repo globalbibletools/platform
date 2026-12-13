@@ -9,7 +9,7 @@ const requestSchema = z.object({
 });
 
 export const redirectToUnapproved = createServerFn({ method: "POST" })
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .handler(async ({ data }) => {
     const logger = serverActionLogger("redirectToUnapproved");
 

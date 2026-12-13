@@ -1,0 +1,33 @@
+diff --git a/node_modules/@tanstack/react-start/dist/esm/plugin/vite.js b/node_modules/@tanstack/react-start/dist/esm/plugin/vite.js
+index d93ac40..60fe43d 100644
+--- a/node_modules/@tanstack/react-start/dist/esm/plugin/vite.js
++++ b/node_modules/@tanstack/react-start/dist/esm/plugin/vite.js
+@@ -26,7 +26,7 @@ function tanstackStart(options) {
+ 		{
+ 			name: "tanstack-react-start:config",
+ 			configEnvironment(environmentName, options) {
+-				const needsOptimizeDeps = environmentName === START_ENVIRONMENT_NAMES.client || serverEnvironments.includes(environmentName) && options.optimizeDeps?.noDiscovery === false;
++				const needsOptimizeDeps = process.env.VITEST !== "true" && (environmentName === START_ENVIRONMENT_NAMES.client || serverEnvironments.includes(environmentName) && options.optimizeDeps?.noDiscovery === false);
+ 				const reactRouterInNoExternal = Array.isArray(options.resolve?.noExternal) && options.resolve.noExternal.some((pattern) => pattern === "@tanstack/react-router" || typeof pattern === "string" && pattern.includes("react-router"));
+ 				return {
+ 					resolve: {
+diff --git a/node_modules/@tanstack/react-start/src/plugin/vite.ts b/node_modules/@tanstack/react-start/src/plugin/vite.ts
+index 9323e02..65b27d9 100644
+--- a/node_modules/@tanstack/react-start/src/plugin/vite.ts
++++ b/node_modules/@tanstack/react-start/src/plugin/vite.ts
+@@ -53,10 +53,11 @@ export function tanstackStart(
+       name: 'tanstack-react-start:config',
+       configEnvironment(environmentName, options) {
+         const needsOptimizeDeps =
+-          environmentName === START_ENVIRONMENT_NAMES.client ||
+-          (serverEnvironments.includes(environmentName) &&
+-            // This indicates that the server environment has opted in to dependency optimization
+-            options.optimizeDeps?.noDiscovery === false)
++          process.env.VITEST !== 'true' &&
++          (environmentName === START_ENVIRONMENT_NAMES.client ||
++            (serverEnvironments.includes(environmentName) &&
++              // This indicates that the server environment has opted in to dependency optimization
++              options.optimizeDeps?.noDiscovery === false))
+ 
+         // Check if @tanstack/react-router is in noExternal (as array)
+         const reactRouterInNoExternal =

@@ -9,66 +9,84 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from "./routes/__root";
-import { Route as MinimalRouteRouteImport } from "./routes/_minimal/route";
-import { Route as MainRouteRouteImport } from "./routes/_main/route";
 import { Route as IndexRouteImport } from "./routes/index";
-import { Route as EmailNotificationsRouteImport } from "./routes/email.notifications";
-import { Route as MinimalVerifyEmailRouteImport } from "./routes/_minimal/verify-email";
-import { Route as MinimalResetPasswordRouteImport } from "./routes/_minimal/reset-password";
-import { Route as MinimalLoginRouteImport } from "./routes/_minimal/login";
-import { Route as MinimalInviteRouteImport } from "./routes/_minimal/invite";
-import { Route as MinimalForgotPasswordRouteImport } from "./routes/_minimal/forgot-password";
-import { Route as MainProfileRouteImport } from "./routes/_main/profile";
-import { Route as MainFeaturesRouteImport } from "./routes/_main/features";
+import { Route as MainRouteRouteImport } from "./routes/_main/route";
+import { Route as MinimalRouteRouteImport } from "./routes/_minimal/route";
 import { Route as MainDashboardRouteImport } from "./routes/_main/dashboard";
-import { Route as mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteImport } from "./ui/translation/routes/route";
-import { Route as mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteImport } from "./ui/study/routes/route";
-import { Route as mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRouteImport } from "./ui/downloads/routes/route";
-import { Route as mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRouteImport } from "./ui/admin/routes/index";
-import { Route as mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteImport } from "./ui/translation/routes/$code";
-import { Route as mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteImport } from "./ui/study/routes/$code";
+import { Route as MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRouteImport } from "./ui/downloads/routes/route";
+import { Route as MainFeaturesRouteImport } from "./routes/_main/features";
+import { Route as MainProfileRouteImport } from "./routes/_main/profile";
+import { Route as MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteImport } from "./ui/study/routes/route";
+import { Route as MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteImport } from "./ui/translation/routes/route";
+import { Route as MinimalForgotPasswordRouteImport } from "./routes/_minimal/forgot-password";
+import { Route as MinimalInviteRouteImport } from "./routes/_minimal/invite";
+import { Route as MinimalLoginRouteImport } from "./routes/_minimal/login";
+import { Route as MinimalResetPasswordRouteImport } from "./routes/_minimal/reset-password";
+import { Route as MinimalVerifyEmailRouteImport } from "./routes/_minimal/verify-email";
+import { Route as EmailNotificationsRouteImport } from "./routes/email.notifications";
+import { Route as MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRouteImport } from "./ui/admin/routes/index";
+import { Route as MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRouteImport } from "./ui/admin/routes/jobs";
 import { Route as MainPSplatRouteImport } from "./routes/_main/p.$";
-import { Route as mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRouteImport } from "./ui/admin/routes/jobs";
-import { Route as mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRouteImport } from "./ui/translation/routes/$code.$verseId";
-import { Route as mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRouteImport } from "./ui/study/routes/$code.$chapterId";
-import { Route as mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRouteImport } from "./ui/admin/routes/users/invite";
-import { Route as mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRouteImport } from "./ui/admin/routes/languages/new";
-import { Route as mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteImport } from "./ui/admin/routes/languages.$code/route";
-import { Route as mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRouteImport } from "./ui/admin/routes/languages.$code/index";
-import { Route as mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRouteImport } from "./ui/admin/routes/languages.$code/settings";
-import { Route as mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRouteImport } from "./ui/admin/routes/languages.$code/exports";
+import { Route as MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteImport } from "./ui/study/routes/$code";
+import { Route as MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteImport } from "./ui/translation/routes/$code";
+import { Route as MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteImport } from "./ui/admin/routes/languages.$code/route";
+import { Route as MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRouteImport } from "./ui/admin/routes/languages/new";
+import { Route as MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRouteImport } from "./ui/admin/routes/users/invite";
+import { Route as MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRouteImport } from "./ui/study/routes/$code.$chapterId";
+import { Route as MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRouteImport } from "./ui/translation/routes/$code.$verseId";
+import { Route as MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRouteImport } from "./ui/admin/routes/languages.$code/index";
+import { Route as MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRouteImport } from "./ui/admin/routes/languages.$code/exports";
+import { Route as MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRouteImport } from "./ui/admin/routes/languages.$code/settings";
 
-const MinimalRouteRoute = MinimalRouteRouteImport.update({
-  id: "/_minimal",
+const IndexRoute = IndexRouteImport.update({
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
 } as any);
 const MainRouteRoute = MainRouteRouteImport.update({
   id: "/_main",
   getParentRoute: () => rootRouteImport,
 } as any);
-const IndexRoute = IndexRouteImport.update({
-  id: "/",
-  path: "/",
+const MinimalRouteRoute = MinimalRouteRouteImport.update({
+  id: "/_minimal",
   getParentRoute: () => rootRouteImport,
 } as any);
-const EmailNotificationsRoute = EmailNotificationsRouteImport.update({
-  id: "/email/notifications",
-  path: "/email/notifications",
-  getParentRoute: () => rootRouteImport,
+const MainDashboardRoute = MainDashboardRouteImport.update({
+  id: "/dashboard",
+  path: "/dashboard",
+  getParentRoute: () => MainRouteRoute,
 } as any);
-const MinimalVerifyEmailRoute = MinimalVerifyEmailRouteImport.update({
-  id: "/verify-email",
-  path: "/verify-email",
-  getParentRoute: () => MinimalRouteRoute,
+const MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute =
+  MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRouteImport.update({
+    id: "/downloads",
+    path: "/downloads",
+    getParentRoute: () => MainRouteRoute,
+  } as any);
+const MainFeaturesRoute = MainFeaturesRouteImport.update({
+  id: "/features",
+  path: "/features",
+  getParentRoute: () => MainRouteRoute,
 } as any);
-const MinimalResetPasswordRoute = MinimalResetPasswordRouteImport.update({
-  id: "/reset-password",
-  path: "/reset-password",
-  getParentRoute: () => MinimalRouteRoute,
+const MainProfileRoute = MainProfileRouteImport.update({
+  id: "/profile",
+  path: "/profile",
+  getParentRoute: () => MainRouteRoute,
 } as any);
-const MinimalLoginRoute = MinimalLoginRouteImport.update({
-  id: "/login",
-  path: "/login",
+const MainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute =
+  MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteImport.update({
+    id: "/read",
+    path: "/read",
+    getParentRoute: () => MainRouteRoute,
+  } as any);
+const MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute =
+  MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteImport.update({
+    id: "/translate",
+    path: "/translate",
+    getParentRoute: () => MainRouteRoute,
+  } as any);
+const MinimalForgotPasswordRoute = MinimalForgotPasswordRouteImport.update({
+  id: "/forgot-password",
+  path: "/forgot-password",
   getParentRoute: () => MinimalRouteRoute,
 } as any);
 const MinimalInviteRoute = MinimalInviteRouteImport.update({
@@ -76,142 +94,124 @@ const MinimalInviteRoute = MinimalInviteRouteImport.update({
   path: "/invite",
   getParentRoute: () => MinimalRouteRoute,
 } as any);
-const MinimalForgotPasswordRoute = MinimalForgotPasswordRouteImport.update({
-  id: "/forgot-password",
-  path: "/forgot-password",
+const MinimalLoginRoute = MinimalLoginRouteImport.update({
+  id: "/login",
+  path: "/login",
   getParentRoute: () => MinimalRouteRoute,
 } as any);
-const MainProfileRoute = MainProfileRouteImport.update({
-  id: "/profile",
-  path: "/profile",
-  getParentRoute: () => MainRouteRoute,
+const MinimalResetPasswordRoute = MinimalResetPasswordRouteImport.update({
+  id: "/reset-password",
+  path: "/reset-password",
+  getParentRoute: () => MinimalRouteRoute,
 } as any);
-const MainFeaturesRoute = MainFeaturesRouteImport.update({
-  id: "/features",
-  path: "/features",
-  getParentRoute: () => MainRouteRoute,
+const MinimalVerifyEmailRoute = MinimalVerifyEmailRouteImport.update({
+  id: "/verify-email",
+  path: "/verify-email",
+  getParentRoute: () => MinimalRouteRoute,
 } as any);
-const MainDashboardRoute = MainDashboardRouteImport.update({
-  id: "/dashboard",
-  path: "/dashboard",
-  getParentRoute: () => MainRouteRoute,
+const EmailNotificationsRoute = EmailNotificationsRouteImport.update({
+  id: "/email/notifications",
+  path: "/email/notifications",
+  getParentRoute: () => rootRouteImport,
 } as any);
-const mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute =
-  mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteImport.update({
-    id: "/translate",
-    path: "/translate",
-    getParentRoute: () => MainRouteRoute,
-  } as any);
-const mainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute =
-  mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteImport.update({
-    id: "/read",
-    path: "/read",
-    getParentRoute: () => MainRouteRoute,
-  } as any);
-const mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute =
-  mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRouteImport.update({
-    id: "/downloads",
-    path: "/downloads",
-    getParentRoute: () => MainRouteRoute,
-  } as any);
-const mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute =
-  mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRouteImport.update({
+const MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute =
+  MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRouteImport.update({
     id: "/admin/",
     path: "/admin/",
     getParentRoute: () => MainRouteRoute,
   } as any);
-const mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute =
-  mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteImport.update({
-    id: "/$code",
-    path: "/$code",
-    getParentRoute: () =>
-      mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute,
-  } as any);
-const mainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute =
-  mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteImport.update({
-    id: "/$code",
-    path: "/$code",
-    getParentRoute: () => mainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute,
+const MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute =
+  MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRouteImport.update({
+    id: "/admin/jobs",
+    path: "/admin/jobs",
+    getParentRoute: () => MainRouteRoute,
   } as any);
 const MainPSplatRoute = MainPSplatRouteImport.update({
   id: "/p/$",
   path: "/p/$",
   getParentRoute: () => MainRouteRoute,
 } as any);
-const mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute =
-  mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRouteImport.update({
-    id: "/admin/jobs",
-    path: "/admin/jobs",
-    getParentRoute: () => MainRouteRoute,
+const MainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute =
+  MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteImport.update({
+    id: "/$code",
+    path: "/$code",
+    getParentRoute: () => MainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute,
   } as any);
-const mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute =
-  mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRouteImport.update(
-    {
-      id: "/$verseId",
-      path: "/$verseId",
-      getParentRoute: () =>
-        mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute,
-    } as any,
-  );
-const mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute =
-  mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRouteImport.update({
-    id: "/$chapterId",
-    path: "/$chapterId",
-    getParentRoute: () => mainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute,
+const MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute =
+  MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteImport.update({
+    id: "/$code",
+    path: "/$code",
+    getParentRoute: () =>
+      MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute,
   } as any);
-const mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute =
-  mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRouteImport.update({
-    id: "/admin/users/invite",
-    path: "/admin/users/invite",
-    getParentRoute: () => MainRouteRoute,
-  } as any);
-const mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute =
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRouteImport.update({
-    id: "/admin/languages/new",
-    path: "/admin/languages/new",
-    getParentRoute: () => MainRouteRoute,
-  } as any);
-const mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute =
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteImport.update(
+const MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute =
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteImport.update(
     {
       id: "/admin/languages/$code",
       path: "/admin/languages/$code",
       getParentRoute: () => MainRouteRoute,
     } as any,
   );
-const mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute =
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRouteImport.update(
+const MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute =
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRouteImport.update({
+    id: "/admin/languages/new",
+    path: "/admin/languages/new",
+    getParentRoute: () => MainRouteRoute,
+  } as any);
+const MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute =
+  MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRouteImport.update({
+    id: "/admin/users/invite",
+    path: "/admin/users/invite",
+    getParentRoute: () => MainRouteRoute,
+  } as any);
+const MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute =
+  MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRouteImport.update({
+    id: "/$chapterId",
+    path: "/$chapterId",
+    getParentRoute: () => MainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute,
+  } as any);
+const MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute =
+  MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRouteImport.update(
+    {
+      id: "/$verseId",
+      path: "/$verseId",
+      getParentRoute: () =>
+        MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute,
+    } as any,
+  );
+const MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute =
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRouteImport.update(
     {
       id: "/",
       path: "/",
       getParentRoute: () =>
-        mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute,
+        MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute,
     } as any,
   );
-const mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute =
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRouteImport.update(
-    {
-      id: "/settings",
-      path: "/settings",
-      getParentRoute: () =>
-        mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute,
-    } as any,
-  );
-const mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute =
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRouteImport.update(
+const MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute =
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRouteImport.update(
     {
       id: "/exports",
       path: "/exports",
       getParentRoute: () =>
-        mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute,
+        MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute,
+    } as any,
+  );
+const MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute =
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRouteImport.update(
+    {
+      id: "/settings",
+      path: "/settings",
+      getParentRoute: () =>
+        MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute,
     } as any,
   );
 
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute;
-  "/downloads": typeof mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute;
-  "/read": typeof mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren;
-  "/translate": typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren;
+  "/downloads": typeof MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute;
+  "/read": typeof MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren;
+  "/translate": typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren;
   "/dashboard": typeof MainDashboardRoute;
   "/features": typeof MainFeaturesRoute;
   "/profile": typeof MainProfileRoute;
@@ -221,25 +221,25 @@ export interface FileRoutesByFullPath {
   "/reset-password": typeof MinimalResetPasswordRoute;
   "/verify-email": typeof MinimalVerifyEmailRoute;
   "/email/notifications": typeof EmailNotificationsRoute;
-  "/admin/jobs": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute;
+  "/admin/jobs": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute;
   "/p/$": typeof MainPSplatRoute;
-  "/read/$code": typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren;
-  "/translate/$code": typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren;
-  "/admin/": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute;
-  "/admin/languages/$code": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteWithChildren;
-  "/admin/languages/new": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute;
-  "/admin/users/invite": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute;
-  "/read/$code/$chapterId": typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute;
-  "/translate/$code/$verseId": typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute;
-  "/admin/languages/$code/exports": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute;
-  "/admin/languages/$code/settings": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute;
-  "/admin/languages/$code/": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute;
+  "/read/$code": typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren;
+  "/translate/$code": typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren;
+  "/admin/": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute;
+  "/admin/languages/$code": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteWithChildren;
+  "/admin/languages/new": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute;
+  "/admin/users/invite": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute;
+  "/read/$code/$chapterId": typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute;
+  "/translate/$code/$verseId": typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute;
+  "/admin/languages/$code/exports": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute;
+  "/admin/languages/$code/settings": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute;
+  "/admin/languages/$code/": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute;
 }
 export interface FileRoutesByTo {
   "/": typeof IndexRoute;
-  "/downloads": typeof mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute;
-  "/read": typeof mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren;
-  "/translate": typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren;
+  "/downloads": typeof MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute;
+  "/read": typeof MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren;
+  "/translate": typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren;
   "/dashboard": typeof MainDashboardRoute;
   "/features": typeof MainFeaturesRoute;
   "/profile": typeof MainProfileRoute;
@@ -249,27 +249,27 @@ export interface FileRoutesByTo {
   "/reset-password": typeof MinimalResetPasswordRoute;
   "/verify-email": typeof MinimalVerifyEmailRoute;
   "/email/notifications": typeof EmailNotificationsRoute;
-  "/admin/jobs": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute;
+  "/admin/jobs": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute;
   "/p/$": typeof MainPSplatRoute;
-  "/read/$code": typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren;
-  "/translate/$code": typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren;
-  "/admin": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute;
-  "/admin/languages/new": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute;
-  "/admin/users/invite": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute;
-  "/read/$code/$chapterId": typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute;
-  "/translate/$code/$verseId": typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute;
-  "/admin/languages/$code/exports": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute;
-  "/admin/languages/$code/settings": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute;
-  "/admin/languages/$code": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute;
+  "/read/$code": typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren;
+  "/translate/$code": typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren;
+  "/admin": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute;
+  "/admin/languages/new": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute;
+  "/admin/users/invite": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute;
+  "/read/$code/$chapterId": typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute;
+  "/translate/$code/$verseId": typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute;
+  "/admin/languages/$code/exports": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute;
+  "/admin/languages/$code/settings": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute;
+  "/admin/languages/$code": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   "/": typeof IndexRoute;
   "/_main": typeof MainRouteRouteWithChildren;
   "/_minimal": typeof MinimalRouteRouteWithChildren;
-  "/_main/downloads": typeof mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute;
-  "/_main/read": typeof mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren;
-  "/_main/translate": typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren;
+  "/_main/downloads": typeof MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute;
+  "/_main/read": typeof MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren;
+  "/_main/translate": typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren;
   "/_main/dashboard": typeof MainDashboardRoute;
   "/_main/features": typeof MainFeaturesRoute;
   "/_main/profile": typeof MainProfileRoute;
@@ -279,19 +279,19 @@ export interface FileRoutesById {
   "/_minimal/reset-password": typeof MinimalResetPasswordRoute;
   "/_minimal/verify-email": typeof MinimalVerifyEmailRoute;
   "/email/notifications": typeof EmailNotificationsRoute;
-  "/_main/admin/jobs": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute;
+  "/_main/admin/jobs": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute;
   "/_main/p/$": typeof MainPSplatRoute;
-  "/_main/read/$code": typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren;
-  "/_main/translate/$code": typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren;
-  "/_main/admin/": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute;
-  "/_main/admin/languages/$code": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteWithChildren;
-  "/_main/admin/languages/new": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute;
-  "/_main/admin/users/invite": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute;
-  "/_main/read/$code/$chapterId": typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute;
-  "/_main/translate/$code/$verseId": typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute;
-  "/_main/admin/languages/$code/exports": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute;
-  "/_main/admin/languages/$code/settings": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute;
-  "/_main/admin/languages/$code/": typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute;
+  "/_main/read/$code": typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren;
+  "/_main/translate/$code": typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren;
+  "/_main/admin/": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute;
+  "/_main/admin/languages/$code": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteWithChildren;
+  "/_main/admin/languages/new": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute;
+  "/_main/admin/users/invite": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute;
+  "/_main/read/$code/$chapterId": typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute;
+  "/_main/translate/$code/$verseId": typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute;
+  "/_main/admin/languages/$code/exports": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute;
+  "/_main/admin/languages/$code/settings": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute;
+  "/_main/admin/languages/$code/": typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
@@ -390,11 +390,11 @@ export interface RootRouteChildren {
 
 declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    "/_minimal": {
-      id: "/_minimal";
-      path: "";
+    "/": {
+      id: "/";
+      path: "/";
       fullPath: "/";
-      preLoaderRoute: typeof MinimalRouteRouteImport;
+      preLoaderRoute: typeof IndexRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     "/_main": {
@@ -404,60 +404,25 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof MainRouteRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    "/": {
-      id: "/";
-      path: "/";
+    "/_minimal": {
+      id: "/_minimal";
+      path: "";
       fullPath: "/";
-      preLoaderRoute: typeof IndexRouteImport;
+      preLoaderRoute: typeof MinimalRouteRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    "/email/notifications": {
-      id: "/email/notifications";
-      path: "/email/notifications";
-      fullPath: "/email/notifications";
-      preLoaderRoute: typeof EmailNotificationsRouteImport;
-      parentRoute: typeof rootRouteImport;
+    "/_main/dashboard": {
+      id: "/_main/dashboard";
+      path: "/dashboard";
+      fullPath: "/dashboard";
+      preLoaderRoute: typeof MainDashboardRouteImport;
+      parentRoute: typeof MainRouteRoute;
     };
-    "/_minimal/verify-email": {
-      id: "/_minimal/verify-email";
-      path: "/verify-email";
-      fullPath: "/verify-email";
-      preLoaderRoute: typeof MinimalVerifyEmailRouteImport;
-      parentRoute: typeof MinimalRouteRoute;
-    };
-    "/_minimal/reset-password": {
-      id: "/_minimal/reset-password";
-      path: "/reset-password";
-      fullPath: "/reset-password";
-      preLoaderRoute: typeof MinimalResetPasswordRouteImport;
-      parentRoute: typeof MinimalRouteRoute;
-    };
-    "/_minimal/login": {
-      id: "/_minimal/login";
-      path: "/login";
-      fullPath: "/login";
-      preLoaderRoute: typeof MinimalLoginRouteImport;
-      parentRoute: typeof MinimalRouteRoute;
-    };
-    "/_minimal/invite": {
-      id: "/_minimal/invite";
-      path: "/invite";
-      fullPath: "/invite";
-      preLoaderRoute: typeof MinimalInviteRouteImport;
-      parentRoute: typeof MinimalRouteRoute;
-    };
-    "/_minimal/forgot-password": {
-      id: "/_minimal/forgot-password";
-      path: "/forgot-password";
-      fullPath: "/forgot-password";
-      preLoaderRoute: typeof MinimalForgotPasswordRouteImport;
-      parentRoute: typeof MinimalRouteRoute;
-    };
-    "/_main/profile": {
-      id: "/_main/profile";
-      path: "/profile";
-      fullPath: "/profile";
-      preLoaderRoute: typeof MainProfileRouteImport;
+    "/_main/downloads": {
+      id: "/_main/downloads";
+      path: "/downloads";
+      fullPath: "/downloads";
+      preLoaderRoute: typeof MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRouteImport;
       parentRoute: typeof MainRouteRoute;
     };
     "/_main/features": {
@@ -467,54 +432,82 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof MainFeaturesRouteImport;
       parentRoute: typeof MainRouteRoute;
     };
-    "/_main/dashboard": {
-      id: "/_main/dashboard";
-      path: "/dashboard";
-      fullPath: "/dashboard";
-      preLoaderRoute: typeof MainDashboardRouteImport;
-      parentRoute: typeof MainRouteRoute;
-    };
-    "/_main/translate": {
-      id: "/_main/translate";
-      path: "/translate";
-      fullPath: "/translate";
-      preLoaderRoute: typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteImport;
+    "/_main/profile": {
+      id: "/_main/profile";
+      path: "/profile";
+      fullPath: "/profile";
+      preLoaderRoute: typeof MainProfileRouteImport;
       parentRoute: typeof MainRouteRoute;
     };
     "/_main/read": {
       id: "/_main/read";
       path: "/read";
       fullPath: "/read";
-      preLoaderRoute: typeof mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteImport;
+      preLoaderRoute: typeof MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteImport;
       parentRoute: typeof MainRouteRoute;
     };
-    "/_main/downloads": {
-      id: "/_main/downloads";
-      path: "/downloads";
-      fullPath: "/downloads";
-      preLoaderRoute: typeof mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRouteImport;
+    "/_main/translate": {
+      id: "/_main/translate";
+      path: "/translate";
+      fullPath: "/translate";
+      preLoaderRoute: typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteImport;
       parentRoute: typeof MainRouteRoute;
+    };
+    "/_minimal/forgot-password": {
+      id: "/_minimal/forgot-password";
+      path: "/forgot-password";
+      fullPath: "/forgot-password";
+      preLoaderRoute: typeof MinimalForgotPasswordRouteImport;
+      parentRoute: typeof MinimalRouteRoute;
+    };
+    "/_minimal/invite": {
+      id: "/_minimal/invite";
+      path: "/invite";
+      fullPath: "/invite";
+      preLoaderRoute: typeof MinimalInviteRouteImport;
+      parentRoute: typeof MinimalRouteRoute;
+    };
+    "/_minimal/login": {
+      id: "/_minimal/login";
+      path: "/login";
+      fullPath: "/login";
+      preLoaderRoute: typeof MinimalLoginRouteImport;
+      parentRoute: typeof MinimalRouteRoute;
+    };
+    "/_minimal/reset-password": {
+      id: "/_minimal/reset-password";
+      path: "/reset-password";
+      fullPath: "/reset-password";
+      preLoaderRoute: typeof MinimalResetPasswordRouteImport;
+      parentRoute: typeof MinimalRouteRoute;
+    };
+    "/_minimal/verify-email": {
+      id: "/_minimal/verify-email";
+      path: "/verify-email";
+      fullPath: "/verify-email";
+      preLoaderRoute: typeof MinimalVerifyEmailRouteImport;
+      parentRoute: typeof MinimalRouteRoute;
+    };
+    "/email/notifications": {
+      id: "/email/notifications";
+      path: "/email/notifications";
+      fullPath: "/email/notifications";
+      preLoaderRoute: typeof EmailNotificationsRouteImport;
+      parentRoute: typeof rootRouteImport;
     };
     "/_main/admin/": {
       id: "/_main/admin/";
       path: "/admin";
       fullPath: "/admin/";
-      preLoaderRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRouteImport;
+      preLoaderRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRouteImport;
       parentRoute: typeof MainRouteRoute;
     };
-    "/_main/translate/$code": {
-      id: "/_main/translate/$code";
-      path: "/$code";
-      fullPath: "/translate/$code";
-      preLoaderRoute: typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteImport;
-      parentRoute: typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute;
-    };
-    "/_main/read/$code": {
-      id: "/_main/read/$code";
-      path: "/$code";
-      fullPath: "/read/$code";
-      preLoaderRoute: typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteImport;
-      parentRoute: typeof mainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute;
+    "/_main/admin/jobs": {
+      id: "/_main/admin/jobs";
+      path: "/admin/jobs";
+      fullPath: "/admin/jobs";
+      preLoaderRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRouteImport;
+      parentRoute: typeof MainRouteRoute;
     };
     "/_main/p/$": {
       id: "/_main/p/$";
@@ -523,189 +516,196 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof MainPSplatRouteImport;
       parentRoute: typeof MainRouteRoute;
     };
-    "/_main/admin/jobs": {
-      id: "/_main/admin/jobs";
-      path: "/admin/jobs";
-      fullPath: "/admin/jobs";
-      preLoaderRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRouteImport;
-      parentRoute: typeof MainRouteRoute;
+    "/_main/read/$code": {
+      id: "/_main/read/$code";
+      path: "/$code";
+      fullPath: "/read/$code";
+      preLoaderRoute: typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteImport;
+      parentRoute: typeof MainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute;
     };
-    "/_main/translate/$code/$verseId": {
-      id: "/_main/translate/$code/$verseId";
-      path: "/$verseId";
-      fullPath: "/translate/$code/$verseId";
-      preLoaderRoute: typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRouteImport;
-      parentRoute: typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute;
+    "/_main/translate/$code": {
+      id: "/_main/translate/$code";
+      path: "/$code";
+      fullPath: "/translate/$code";
+      preLoaderRoute: typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteImport;
+      parentRoute: typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute;
     };
-    "/_main/read/$code/$chapterId": {
-      id: "/_main/read/$code/$chapterId";
-      path: "/$chapterId";
-      fullPath: "/read/$code/$chapterId";
-      preLoaderRoute: typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRouteImport;
-      parentRoute: typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute;
-    };
-    "/_main/admin/users/invite": {
-      id: "/_main/admin/users/invite";
-      path: "/admin/users/invite";
-      fullPath: "/admin/users/invite";
-      preLoaderRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRouteImport;
+    "/_main/admin/languages/$code": {
+      id: "/_main/admin/languages/$code";
+      path: "/admin/languages/$code";
+      fullPath: "/admin/languages/$code";
+      preLoaderRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteImport;
       parentRoute: typeof MainRouteRoute;
     };
     "/_main/admin/languages/new": {
       id: "/_main/admin/languages/new";
       path: "/admin/languages/new";
       fullPath: "/admin/languages/new";
-      preLoaderRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRouteImport;
+      preLoaderRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRouteImport;
       parentRoute: typeof MainRouteRoute;
     };
-    "/_main/admin/languages/$code": {
-      id: "/_main/admin/languages/$code";
-      path: "/admin/languages/$code";
-      fullPath: "/admin/languages/$code";
-      preLoaderRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteImport;
+    "/_main/admin/users/invite": {
+      id: "/_main/admin/users/invite";
+      path: "/admin/users/invite";
+      fullPath: "/admin/users/invite";
+      preLoaderRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRouteImport;
       parentRoute: typeof MainRouteRoute;
+    };
+    "/_main/read/$code/$chapterId": {
+      id: "/_main/read/$code/$chapterId";
+      path: "/$chapterId";
+      fullPath: "/read/$code/$chapterId";
+      preLoaderRoute: typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRouteImport;
+      parentRoute: typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute;
+    };
+    "/_main/translate/$code/$verseId": {
+      id: "/_main/translate/$code/$verseId";
+      path: "/$verseId";
+      fullPath: "/translate/$code/$verseId";
+      preLoaderRoute: typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRouteImport;
+      parentRoute: typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute;
     };
     "/_main/admin/languages/$code/": {
       id: "/_main/admin/languages/$code/";
       path: "/";
       fullPath: "/admin/languages/$code/";
-      preLoaderRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRouteImport;
-      parentRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute;
-    };
-    "/_main/admin/languages/$code/settings": {
-      id: "/_main/admin/languages/$code/settings";
-      path: "/settings";
-      fullPath: "/admin/languages/$code/settings";
-      preLoaderRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRouteImport;
-      parentRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute;
+      preLoaderRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRouteImport;
+      parentRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute;
     };
     "/_main/admin/languages/$code/exports": {
       id: "/_main/admin/languages/$code/exports";
       path: "/exports";
       fullPath: "/admin/languages/$code/exports";
-      preLoaderRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRouteImport;
-      parentRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute;
+      preLoaderRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRouteImport;
+      parentRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute;
+    };
+    "/_main/admin/languages/$code/settings": {
+      id: "/_main/admin/languages/$code/settings";
+      path: "/settings";
+      fullPath: "/admin/languages/$code/settings";
+      preLoaderRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRouteImport;
+      parentRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute;
     };
   }
 }
 
-interface mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteChildren {
-  mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute: typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute;
+interface MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteChildren {
+  MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute: typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute;
 }
 
-const mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteChildren: mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteChildren =
+const MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteChildren: MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteChildren =
   {
-    mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute:
-      mainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute,
+    MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute:
+      MainReadDotDotDotDotDotDotUiStudyRoutesCodeDotchapterIdRoute,
   };
 
-const mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren =
-  mainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute._addFileChildren(
-    mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteChildren,
+const MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren =
+  MainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute._addFileChildren(
+    MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteChildren,
   );
 
-interface mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteChildren {
-  mainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute: typeof mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren;
+interface MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteChildren {
+  MainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute: typeof MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren;
 }
 
-const mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteChildren: mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteChildren =
+const MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteChildren: MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteChildren =
   {
-    mainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute:
-      mainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren,
+    MainReadDotDotDotDotDotDotUiStudyRoutesCodeRoute:
+      MainReadDotDotDotDotDotDotUiStudyRoutesCodeRouteWithChildren,
   };
 
-const mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren =
-  mainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute._addFileChildren(
-    mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteChildren,
+const MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren =
+  MainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute._addFileChildren(
+    MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteChildren,
   );
 
-interface mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteChildren {
-  mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute: typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute;
+interface MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteChildren {
+  MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute: typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute;
 }
 
-const mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteChildren: mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteChildren =
+const MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteChildren: MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteChildren =
   {
-    mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute:
-      mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute,
+    MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute:
+      MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeDotverseIdRoute,
   };
 
-const mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren =
-  mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute._addFileChildren(
-    mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteChildren,
+const MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren =
+  MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute._addFileChildren(
+    MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteChildren,
   );
 
-interface mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteChildren {
-  mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute: typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren;
+interface MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteChildren {
+  MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute: typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren;
 }
 
-const mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteChildren: mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteChildren =
+const MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteChildren: MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteChildren =
   {
-    mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute:
-      mainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren,
+    MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRoute:
+      MainTranslateDotDotDotDotDotDotUiTranslationRoutesCodeRouteWithChildren,
   };
 
-const mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren =
-  mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute._addFileChildren(
-    mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteChildren,
+const MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren =
+  MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute._addFileChildren(
+    MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteChildren,
   );
 
-interface mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteChildren {
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute;
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute;
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute;
+interface MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteChildren {
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute;
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute;
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute;
 }
 
-const mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteChildren: mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteChildren =
+const MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteChildren: MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteChildren =
   {
-    mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute:
-      mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute,
-    mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute:
-      mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute,
-    mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute:
-      mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute,
+    MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute:
+      MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeExportsRoute,
+    MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute:
+      MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeSettingsRoute,
+    MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute:
+      MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeIndexRoute,
   };
 
-const mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteWithChildren =
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute._addFileChildren(
-    mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteChildren,
+const MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteWithChildren =
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute._addFileChildren(
+    MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteChildren,
   );
 
 interface MainRouteRouteChildren {
-  mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute: typeof mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute;
-  mainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute: typeof mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren;
-  mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute: typeof mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren;
+  MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute: typeof MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute;
+  MainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute: typeof MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren;
+  MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute: typeof MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren;
   MainDashboardRoute: typeof MainDashboardRoute;
   MainFeaturesRoute: typeof MainFeaturesRoute;
   MainProfileRoute: typeof MainProfileRoute;
-  mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute;
+  MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute;
   MainPSplatRoute: typeof MainPSplatRoute;
-  mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute;
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteWithChildren;
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute;
-  mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute: typeof mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute;
+  MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute;
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteWithChildren;
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute;
+  MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute: typeof MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute;
 }
 
 const MainRouteRouteChildren: MainRouteRouteChildren = {
-  mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute:
-    mainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute,
-  mainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute:
-    mainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren,
-  mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute:
-    mainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren,
+  MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute:
+    MainDownloadsDotDotDotDotDotDotUiDownloadsRoutesRouteRoute,
+  MainReadDotDotDotDotDotDotUiStudyRoutesRouteRoute:
+    MainReadDotDotDotDotDotDotUiStudyRoutesRouteRouteWithChildren,
+  MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRoute:
+    MainTranslateDotDotDotDotDotDotUiTranslationRoutesRouteRouteWithChildren,
   MainDashboardRoute: MainDashboardRoute,
   MainFeaturesRoute: MainFeaturesRoute,
   MainProfileRoute: MainProfileRoute,
-  mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute:
-    mainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute,
+  MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute:
+    MainAdminDotDotDotDotDotDotUiAdminRoutesJobsRoute,
   MainPSplatRoute: MainPSplatRoute,
-  mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute:
-    mainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute,
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute:
-    mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteWithChildren,
-  mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute:
-    mainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute,
-  mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute:
-    mainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute,
+  MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute:
+    MainAdminDotDotDotDotDotDotUiAdminRoutesIndexRoute,
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRoute:
+    MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesDotcodeRouteRouteWithChildren,
+  MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute:
+    MainAdminDotDotDotDotDotDotUiAdminRoutesLanguagesNewRoute,
+  MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute:
+    MainAdminDotDotDotDotDotDotUiAdminRoutesUsersInviteRoute,
 };
 
 const MainRouteRouteWithChildren = MainRouteRoute._addFileChildren(

@@ -14,7 +14,7 @@ const policy = new Policy({
 const loaderRequestSchema = z.object({ code: z.string() });
 
 export const loadLanguageSettings = createServerFn()
-  .inputValidator(loaderRequestSchema)
+  .validator(loaderRequestSchema)
   .middleware([
     createPolicyMiddleware({
       policy,

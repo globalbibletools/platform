@@ -24,7 +24,7 @@ export interface ChapterVerse {
 }
 
 export const getChapterWords = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .validator((input: unknown) => requestSchema.parse(input))
   .middleware([createPolicyMiddleware({ policy })])
   .handler(async ({ data }) => {
     const { bookId, chapterNumber } = parseVerseId(data.chapterId + "001");

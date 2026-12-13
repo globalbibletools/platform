@@ -16,7 +16,7 @@ const policy = new Policy({
 });
 
 export const removeLanguageMember = createServerFn({ method: "POST" })
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([createPolicyMiddleware({ policy })])
   .handler(async ({ data }) => {
     const _logger = serverActionLogger("removeLanguageUser");

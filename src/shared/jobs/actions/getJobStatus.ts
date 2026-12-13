@@ -7,7 +7,7 @@ const requestSchema = z.object({
 });
 
 export const getJobStatus = createServerFn()
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .handler(async ({ data }) => {
     return getJobStatusReadModel(data.jobId);
   });
