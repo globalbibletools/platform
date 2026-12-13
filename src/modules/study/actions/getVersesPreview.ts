@@ -1,6 +1,6 @@
 import * as z from "zod";
 import { createServerFn } from "@tanstack/react-start";
-import { BibleClient } from "@gracious.tech/fetch-client";
+import { FetchClient } from "@gracious.tech/fetch-client";
 import { query } from "../../../db";
 import { parseVerseId } from "../../../verse-utils";
 import bookKeys from "../../../data/book-keys.json";
@@ -10,7 +10,7 @@ const requestSchema = z.object({
   code: z.string(),
 });
 
-const bibleClient = new BibleClient();
+const bibleClient = new FetchClient();
 
 interface VersesPreviewResponse {
   verses: {
@@ -55,7 +55,7 @@ export const getVersesPreview = createServerFn({ method: "GET" })
         const bookKey = bookKeys[bookId - 1].toLowerCase();
         for (const translationId of language.bibleTranslationIds) {
           try {
-            const book = await collection.fetch_book(
+            const book = await collection.bibles.fetch_book(
               translationId,
               bookKey,
               "txt",

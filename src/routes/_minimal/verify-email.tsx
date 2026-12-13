@@ -8,7 +8,7 @@ import * as z from "zod";
 import { withDocumentTitle } from "@/documentTitle";
 import { getTranslator } from "@/shared/i18n/messages";
 
-const schema = z.object({ token: z.string().optional() });
+const schema = z.object({ token: z.string().default("") });
 const policy = new Policy({ authenticated: false });
 
 export const Route = createFileRoute("/_minimal/verify-email")({

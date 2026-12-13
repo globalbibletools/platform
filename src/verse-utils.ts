@@ -101,6 +101,8 @@ export function findBookMatches<T extends { name: string }>(
   return fuzzysort
     .go(input.toLowerCase(), books, {
       key: "name",
+      threshold: 0,
+      limit: 0,
     })
     .map((result) => result.obj);
 }
@@ -124,6 +126,8 @@ export function parseReference(
   }));
   const results = fuzzysort.go(bookStr.toLowerCase().trim(), bookNames, {
     key: "name",
+    threshold: 0,
+    limit: 0,
   });
   if (results.length > 0) {
     bookId = results[0].obj.id;

@@ -3,7 +3,12 @@ import { jsonArrayFrom, jsonObjectFrom } from "kysely/helpers/postgres";
 import Phrase from "../model/Phrase";
 import Gloss from "../model/Gloss";
 import { trackingClient } from "@/modules/reporting";
-import { Selectable, SelectQueryBuilder, Transaction } from "kysely";
+import {
+  Selectable,
+  SelectQueryBuilder,
+  ShallowDehydrateObject,
+  Transaction,
+} from "kysely";
 import { GlossTable, PhraseTable, PhraseWordTable } from "../db/schema";
 import { ulid } from "@/shared/ulid";
 
@@ -185,11 +190,12 @@ export const phraseRepository = {
 
 type DbPhrase = Selectable<PhraseTable> & {
   word_ids: Omit<Selectable<PhraseWordTable>, "phrase_id">[];
-  gloss: Omit<Selectable<GlossTable>, "phrase_id"> | null;
+  gloss: ShallowDehydrateObject<
+    Omit<Selectable<GlossTable>, "phrase_id">
+  > | null;
 };
 
 function selectPhraseFields(
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   query: SelectQueryBuilder<Database, "phrase", {}>,
 ): SelectQueryBuilder<Database, "phrase", DbPhrase> {
   const result = query.select((eb) => [

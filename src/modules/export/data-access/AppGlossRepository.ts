@@ -18,10 +18,7 @@ export class AppGlossRepository {
   private db: Database;
 
   constructor() {
-    this.db = new SQLite(":memory:", {
-      nativeBinding:
-        "node_modules/better-sqlite3/build/Release/better_sqlite3.node",
-    });
+    this.db = new SQLite(":memory:");
 
     this.db.pragma("journal_mode = WAL");
 

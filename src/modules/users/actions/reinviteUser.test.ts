@@ -22,15 +22,14 @@ test("returns validation errors if the request shape doesn't match the schema", 
       sessionId: session!.id,
     }),
   ).rejects.toThrowErrorMatchingInlineSnapshot(`
-    [ZodError: [
+    [Error: [
       {
-        "code": "invalid_type",
         "expected": "string",
-        "received": "undefined",
+        "code": "invalid_type",
         "path": [
           "userId"
         ],
-        "message": "Required"
+        "message": "Invalid input: expected string, received undefined"
       }
     ]]
   `);

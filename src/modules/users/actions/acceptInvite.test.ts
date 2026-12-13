@@ -22,49 +22,44 @@ test("returns validation error if the request shape doesn't match the schema", a
   ).rejects.toThrowErrorMatchingInlineSnapshot(`
     [ZodError: [
       {
-        "code": "invalid_type",
         "expected": "string",
-        "received": "undefined",
+        "code": "invalid_type",
         "path": [
           "token"
         ],
-        "message": "Required"
+        "message": "Invalid input: expected string, received undefined"
       },
       {
-        "code": "invalid_type",
         "expected": "string",
-        "received": "undefined",
+        "code": "invalid_type",
         "path": [
           "first_name"
         ],
-        "message": "Required"
+        "message": "Invalid input: expected string, received undefined"
       },
       {
-        "code": "invalid_type",
         "expected": "string",
-        "received": "undefined",
+        "code": "invalid_type",
         "path": [
           "last_name"
         ],
-        "message": "Required"
+        "message": "Invalid input: expected string, received undefined"
       },
       {
-        "code": "invalid_type",
         "expected": "string",
-        "received": "undefined",
+        "code": "invalid_type",
         "path": [
           "password"
         ],
-        "message": "Required"
+        "message": "Invalid input: expected string, received undefined"
       },
       {
-        "code": "invalid_type",
         "expected": "string",
-        "received": "undefined",
+        "code": "invalid_type",
         "path": [
           "confirm_password"
         ],
-        "message": "Required"
+        "message": "Invalid input: expected string, received undefined"
       }
     ]]
   `);

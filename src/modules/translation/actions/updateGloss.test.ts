@@ -31,15 +31,15 @@ test("returns and does nothing if the request shape doesn't match the schema", a
       sessionId: session!.id,
     }),
   ).rejects.toThrowErrorMatchingInlineSnapshot(`
-    [ZodError: [
+    [Error: [
       {
-        "code": "invalid_type",
         "expected": "number",
-        "received": "nan",
+        "code": "invalid_type",
+        "received": "NaN",
         "path": [
           "phraseId"
         ],
-        "message": "Expected number, received nan"
+        "message": "Invalid input: expected number, received NaN"
       }
     ]]
   `);

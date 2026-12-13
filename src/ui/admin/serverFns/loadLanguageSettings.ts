@@ -2,7 +2,7 @@ import * as z from "zod";
 import { createPolicyMiddleware, Policy } from "@/modules/access";
 import { getAllLanguagesReadModel } from "@/ui/admin/readModels/getAllLanguagesReadModel";
 import { getLanguageSettingsReadModel } from "@/ui/admin/readModels/getLanguageSettingsReadModel";
-import { BibleClient } from "@gracious.tech/fetch-client";
+import { FetchClient } from "@gracious.tech/fetch-client";
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
@@ -38,9 +38,9 @@ export const loadLanguageSettings = createServerFn()
 async function fetchTranslations(
   languageCode: string,
 ): Promise<{ id: string; name: string }[]> {
-  const client = new BibleClient();
+  const client = new FetchClient();
   const collection = await client.fetch_collection();
-  const translations = collection.get_translations({
+  const translations = collection.bibles.get_resources({
     sort_by_year: true,
     language: languageCode,
   });

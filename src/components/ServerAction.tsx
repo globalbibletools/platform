@@ -2,7 +2,11 @@ import Button, { ActionProps } from "./Button";
 import { useRef } from "react";
 import { useFlash } from "../flash";
 import ConfirmModal, { ConfirmModalRef } from "./ConfirmModal";
-import { OptionalFetcher, useServerFn } from "@tanstack/react-start";
+import {
+  OptionalFetcher,
+  RequiredFetcher,
+  useServerFn,
+} from "@tanstack/react-start";
 import { useRouter } from "@tanstack/react-router";
 
 export interface ServerActionProps extends ActionProps {
@@ -11,7 +15,7 @@ export interface ServerActionProps extends ActionProps {
     string,
     string | number | boolean | Record<string, string | number | boolean>
   >;
-  action: OptionalFetcher<any, any, any>;
+  action: OptionalFetcher<any, any, any> | RequiredFetcher<any, any, any>;
   confirm?: string | boolean;
   successMessage?: string;
   invalidate?: boolean;
