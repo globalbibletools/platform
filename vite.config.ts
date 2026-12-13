@@ -13,11 +13,6 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 3000,
   },
-  build: {
-    rollupOptions: {
-      external: ["@google-cloud/translate"],
-    },
-  },
   environments: {
     client: {
       build: {
@@ -68,6 +63,8 @@ export default defineConfig({
     }),
     nitro({
       compressPublicAssets: true,
+      traceDeps: ["pg", "@google-cloud/translate", "@googleapis/sheets"],
+      inlineDynamicImports: true,
     }),
     viteReact(),
   ],

@@ -1,4 +1,4 @@
-import { google } from "googleapis";
+import { auth, sheets } from "@googleapis/sheets";
 import { logger } from "@/logging";
 import reportingQueryService from "../ReportingQueryService";
 import pino from "pino";
@@ -19,7 +19,7 @@ const key =
     ) as Key)
   : undefined;
 
-const auth = new google.auth.GoogleAuth({
+const authClient = new auth.GoogleAuth({
   credentials: key,
   scopes: ["https://www.googleapis.com/auth/spreadsheets"],
 });
@@ -31,9 +31,9 @@ const BOOKS_SHEET = "'[Raw] Books'";
 const PROGRESS_SNAPSHOTS_SHEET = "'[Raw] Progress Snapshots'";
 const APPROVALS_SHEET = "'[Raw] Approvals'";
 
-const sheets = google.sheets({
+const sheetsClient = sheets({
   version: "v4",
-  auth,
+  auth: authClient,
 });
 
 const ANALYTICS_SPREADSHEET_ID = process.env.ANALYTICS_SPREADSHEET_ID;
@@ -77,7 +77,7 @@ async function updateContributionsSheet(logger: pino.Logger) {
     "Edited (Approved)",
     "Edited (Unapproved)",
   ]);
-  await sheets.spreadsheets.values.update({
+  await sheetsClient.spreadsheets.values.update({
     spreadsheetId: ANALYTICS_SPREADSHEET_ID,
     range: `${CONTRIBUTIONS_SHEET}!A1`,
     valueInputOption: "RAW",
@@ -97,11 +97,11 @@ async function updateUsersSheet(logger: pino.Logger) {
     user.status,
   ]);
   data.unshift(["ID", "Name", "Email", "Status"]);
-  await sheets.spreadsheets.values.clear({
+  await sheetsClient.spreadsheets.values.clear({
     spreadsheetId: ANALYTICS_SPREADSHEET_ID,
     range: USERS_SHEET,
   });
-  await sheets.spreadsheets.values.update({
+  await sheetsClient.spreadsheets.values.update({
     spreadsheetId: ANALYTICS_SPREADSHEET_ID,
     range: `${USERS_SHEET}!A1`,
     valueInputOption: "RAW",
@@ -116,7 +116,7 @@ async function updateLanguagesSheet(logger: pino.Logger) {
   const languages = await reportingQueryService.findLanguages();
   const data = languages.map((lang) => [lang.id, lang.englishName, lang.code]);
   data.unshift(["ID", "Name", "Code"]);
-  await sheets.spreadsheets.values.update({
+  await sheetsClient.spreadsheets.values.update({
     spreadsheetId: ANALYTICS_SPREADSHEET_ID,
     range: `${LANGUAGES_SHEET}!A1`,
     valueInputOption: "RAW",
@@ -131,7 +131,7 @@ async function updateBooksSheet(logger: pino.Logger) {
   const books = await reportingQueryService.findBooks();
   const data = books.map((book) => [book.id, book.name, book.wordCount]);
   data.unshift(["ID", "Name", "Word Count"]);
-  await sheets.spreadsheets.values.update({
+  await sheetsClient.spreadsheets.values.update({
     spreadsheetId: ANALYTICS_SPREADSHEET_ID,
     range: `${BOOKS_SHEET}!A1`,
     valueInputOption: "RAW",
@@ -162,7 +162,7 @@ async function updateProgressSnapshots(logger: pino.Logger) {
     "Approved",
     "Unapproved",
   ]);
-  await sheets.spreadsheets.values.update({
+  await sheetsClient.spreadsheets.values.update({
     spreadsheetId: ANALYTICS_SPREADSHEET_ID,
     range: `${PROGRESS_SNAPSHOTS_SHEET}!A1`,
     valueInputOption: "RAW",
@@ -191,7 +191,7 @@ async function updateApprovalsSheet(logger: pino.Logger) {
     "Chunk Count",
     "Cumulative Count",
   ]);
-  await sheets.spreadsheets.values.update({
+  await sheetsClient.spreadsheets.values.update({
     spreadsheetId: ANALYTICS_SPREADSHEET_ID,
     range: `${APPROVALS_SHEET}!A1`,
     valueInputOption: "RAW",
