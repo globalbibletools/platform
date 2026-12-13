@@ -9,7 +9,7 @@ const requestSchema = z.object({
 });
 
 export const getReadLayoutData = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .validator((input: unknown) => requestSchema.parse(input))
   .handler(async ({ data }) => {
     const session = await verifySession();
     const [languages, progressByBookId] = await Promise.all([

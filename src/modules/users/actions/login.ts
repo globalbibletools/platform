@@ -14,7 +14,7 @@ const loginSchema = z.object({
 });
 
 export const logIn = createServerFn({ method: "POST" })
-  .inputValidator((data) => {
+  .validator((data) => {
     if (!(data instanceof FormData)) {
       throw new Error("expected FormData");
     }

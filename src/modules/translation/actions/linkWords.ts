@@ -17,7 +17,7 @@ const policy = new Policy({
 });
 
 export const linkWords = createServerFn({ method: "POST" })
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([
     createPolicyMiddleware({
       policy,

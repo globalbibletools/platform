@@ -2,7 +2,6 @@ import { cpSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
 import { nitro } from "nitro/vite";
 
 const rootDir = fileURLToPath(new URL(".", import.meta.url));
@@ -18,8 +17,10 @@ if (worker !== "light" && worker !== "heavy") {
 }
 
 export default defineConfig({
+  resolve: {
+    tsconfigPaths: true,
+  },
   plugins: [
-    tsconfigPaths({ projectDiscovery: "lazy" }),
     nitro({
       entry:
         worker === "light" ?

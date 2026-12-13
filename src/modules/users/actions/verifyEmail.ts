@@ -10,7 +10,7 @@ const requestSchema = z.object({
 });
 
 export const verifyEmail = createServerFn({ method: "POST" })
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([
     createPolicyMiddleware({
       policy: new Policy({ authenticated: false }),

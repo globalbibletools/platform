@@ -2,7 +2,6 @@ import { defineConfig } from "vite";
 import { configDefaults } from "vitest/config";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
-import tsconfigPaths from "vite-tsconfig-paths";
 import tailwindcss from "@tailwindcss/vite";
 import { nitro } from "nitro/vite";
 import { visualizer } from "rollup-plugin-visualizer";
@@ -13,10 +12,13 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 3000,
   },
+  resolve: {
+    tsconfigPaths: true,
+  },
   environments: {
     client: {
       build: {
-        rollupOptions: {
+        rolldownOptions: {
           plugins: [
             visualizer({
               filename: ".output/stats/client.html",
@@ -28,7 +30,7 @@ export default defineConfig({
     },
     ssr: {
       build: {
-        rollupOptions: {
+        rolldownOptions: {
           plugins: [
             visualizer({
               filename: ".output/stats/ssr.html",
@@ -40,7 +42,7 @@ export default defineConfig({
     },
     nitro: {
       build: {
-        rollupOptions: {
+        rolldownOptions: {
           plugins: [
             visualizer({
               filename: ".output/stats/server.html",
@@ -54,7 +56,6 @@ export default defineConfig({
   plugins: [
     svgSpritePlugin(),
     tailwindcss(),
-    tsconfigPaths({ projectDiscovery: "lazy" }),
     tanstackStart({
       router: {
         semicolons: true,

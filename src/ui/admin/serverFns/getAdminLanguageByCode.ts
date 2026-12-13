@@ -12,7 +12,7 @@ const policy = new Policy({
 const requestSchema = z.object({ code: z.string() });
 
 export const getAdminLanguageByCode = createServerFn()
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([
     createPolicyMiddleware({
       policy,

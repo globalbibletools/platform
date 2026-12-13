@@ -20,7 +20,7 @@ const policy = new Policy({
 });
 
 export const updateGlossAction = createServerFn({ method: "POST" })
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([
     createPolicyMiddleware({
       policy,

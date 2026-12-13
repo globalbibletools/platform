@@ -20,7 +20,7 @@ const schema = z.object({ token: z.string().default("") });
 const policy = new Policy({ authenticated: false });
 
 const validateInviteToken = createServerFn()
-  .inputValidator(schema)
+  .validator(schema)
   .middleware([createPolicyMiddleware({ policy })])
   .handler(async ({ data }) => {
     if (!data.token) {

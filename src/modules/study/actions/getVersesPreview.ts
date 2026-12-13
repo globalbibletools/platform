@@ -21,7 +21,7 @@ interface VersesPreviewResponse {
 }
 
 export const getVersesPreview = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .validator((input: unknown) => requestSchema.parse(input))
   .handler(async ({ data }): Promise<VersesPreviewResponse | null> => {
     const languageQuery = await query<{ bibleTranslationIds: string[] }>(
       `

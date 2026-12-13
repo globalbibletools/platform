@@ -7,7 +7,7 @@ const requestSchema = z.object({
 });
 
 export const getLemmaResource = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .validator((input: unknown) => requestSchema.parse(input))
   .handler(async ({ data }) => {
     return await readingQueryService.fetchResourceForLemmaId(data.lemmaId);
   });

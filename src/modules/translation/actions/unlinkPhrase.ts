@@ -18,7 +18,7 @@ const policy = new Policy({
 type Request = z.infer<typeof unlinkPhraseSchema>;
 
 export const unlinkPhrase = createServerFn({ method: "POST" })
-  .inputValidator(unlinkPhraseSchema)
+  .validator(unlinkPhraseSchema)
   .middleware([
     createPolicyMiddleware({
       policy,

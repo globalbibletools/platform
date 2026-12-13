@@ -12,7 +12,7 @@ const queueJobSchema = z.object({
 const policy = new Policy({ systemRoles: [Policy.SystemRole.Admin] });
 
 export const queueJobAction = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => queueJobSchema.parse(data))
+  .validator((data: unknown) => queueJobSchema.parse(data))
   .middleware([createPolicyMiddleware({ policy })])
   .handler(async ({ data }) => {
     const logger = serverActionLogger("queueJobAction");

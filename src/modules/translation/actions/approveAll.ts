@@ -23,7 +23,7 @@ const policy = new Policy({
 });
 
 export const approveAll = createServerFn({ method: "POST" })
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([
     createPolicyMiddleware({
       policy,

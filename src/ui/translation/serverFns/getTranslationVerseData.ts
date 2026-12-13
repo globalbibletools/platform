@@ -17,7 +17,7 @@ const policy = new Policy({ authenticated: true });
 const CHAR_REGEX = /\w/;
 
 export const getTranslationVerseData = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .validator((input: unknown) => requestSchema.parse(input))
   .middleware([createPolicyMiddleware({ policy })])
   .handler(async ({ data, context }) => {
     const language = await getCurrentLanguageReadModel(

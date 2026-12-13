@@ -10,7 +10,7 @@ const requestSchema = z.object({
 });
 
 export const getReadChapterData = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .validator((input: unknown) => requestSchema.parse(input))
   .handler(async ({ data }) => {
     const bookId = parseInt(data.chapterId.slice(0, 2)) || 1;
     const chapterNumber = parseInt(data.chapterId.slice(2, 5)) || 1;

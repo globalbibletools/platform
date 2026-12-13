@@ -16,7 +16,7 @@ const requestSchema = z.object({
 type Request = z.infer<typeof requestSchema>;
 
 export const requestInterlinearExport = createServerFn({ method: "POST" })
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([
     createPolicyMiddleware({
       policy: exportPolicy,

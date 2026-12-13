@@ -20,7 +20,7 @@ const loginSchema = z
   });
 
 export const acceptInvite = createServerFn({ method: "POST" })
-  .inputValidator((data) => {
+  .validator((data) => {
     if (!(data instanceof FormData)) {
       throw new Error("expected FormData");
     }

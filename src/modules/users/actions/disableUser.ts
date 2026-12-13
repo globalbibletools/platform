@@ -13,7 +13,7 @@ const requestSchema = z.object({
 const policy = new Policy({ systemRoles: [Policy.SystemRole.Admin] });
 
 export const disableUser = createServerFn({ method: "POST" })
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([createPolicyMiddleware({ policy })])
   .handler(async ({ data }) => {
     const _logger = serverActionLogger("disableUser");

@@ -130,7 +130,7 @@ export default function VerseDetails({
 }
 
 const getVerseContent = createServerFn()
-  .inputValidator(
+  .validator(
     z.object({
       verseId: z.string(),
     }),

@@ -15,7 +15,7 @@ const requestSchema = z.object({
 });
 
 export const getPlatformDashboardAILanguages = createServerFn()
-  .inputValidator(requestSchema)
+  .validator(requestSchema)
   .middleware([createPolicyMiddleware({ policy })])
   .handler(async ({ data }) => {
     return getPlatformDashboardAILanguagesReadModel({

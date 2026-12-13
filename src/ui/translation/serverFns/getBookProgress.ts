@@ -17,7 +17,7 @@ interface BookProgress {
 }
 
 export const getBookProgress = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .validator((input: unknown) => requestSchema.parse(input))
   .middleware([createPolicyMiddleware({ policy, languageCodeField: "code" })])
   .handler(async ({ data }) => {
     const bookProgress = await fetchBookProgress(data.bookId, data.code);
