@@ -1,21 +1,21 @@
 diff --git a/node_modules/pg/lib/native/client.js b/node_modules/pg/lib/native/client.js
-index 88bf52c..e50cf70 100644
+index 9ec3c8c..0ca1eaa 100644
 --- a/node_modules/pg/lib/native/client.js
 +++ b/node_modules/pg/lib/native/client.js
-@@ -1,12 +1,9 @@
- 'use strict'
- 
+@@ -1,12 +1,8 @@
+ const nodeUtils = require('util')
 -// eslint-disable-next-line
 -var Native
+-// eslint-disable-next-line no-useless-catch
 -try {
 -  // Wrap this `require()` in a try-catch to avoid upstream bundlers from complaining that this might not be available since it is an optional import
 -  Native = require('pg-native')
 -} catch (e) {
 -  throw e
 +class Native {
-+    constructor() {
-+        throw new Error('pg-native is not installed')
-+    }
++  constructor() {
++    throw new Error('pg-native is not installed')
++  }
  }
- var TypeOverrides = require('../type-overrides')
- var EventEmitter = require('events').EventEmitter
+ const TypeOverrides = require('../type-overrides')
+ const EventEmitter = require('events').EventEmitter

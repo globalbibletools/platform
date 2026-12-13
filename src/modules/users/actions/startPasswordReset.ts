@@ -30,7 +30,7 @@ export const startPasswordReset = createServerFn({ method: "POST" })
     try {
       await startPasswordResetUseCase(data);
     } catch (error) {
-      logger.error("password reset request failed", error);
+      logger.error({ err: error }, "password reset request failed");
       throw error;
     }
   });

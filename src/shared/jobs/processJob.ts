@@ -32,7 +32,7 @@ export async function processJob(
 
       job = await jobRepo.getById(parsed.id);
       if (!job) {
-        jobLogger.error("Job not found", { jobId: parsed.id });
+        jobLogger.error({ jobId: parsed.id }, "Job not found");
         return;
       }
 
