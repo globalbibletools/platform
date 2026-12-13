@@ -4,8 +4,11 @@
   "license": "MIT-0",
   "type": "module",
   "engines": {
-    "node": ">=22.22.2",
+    "node": ">=26.0.0",
     "npm": ">=10"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.2.0": false
   },
   "scripts": {
     "dev": "vite dev",
@@ -76,7 +79,7 @@
     "@types/better-sqlite3": "9.6.0",
     "@types/d3": "7.4.3",
     "@types/lodash": "4.17.28",
-    "@types/node": "22.20.8",
+    "@types/node": "26.6.12",
     "@types/pdfkit": "0.17.7",
     "@types/pg": "8.23.1",
     "@types/pg-copy-streams": "1.2.5",
