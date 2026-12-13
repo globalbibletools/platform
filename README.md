@@ -66,6 +66,11 @@ docker exec -it [platform-db-1|platform-server-1] [bash|sh]
 If you are using docker, then you shouldn't need to set up the database.
 It will be set up for you when you start the docker image.
 
+This project targets PostgreSQL 18. The `pg_dump`/`pg_restore`/`psql` client
+tools you use must be from PostgreSQL 18, or you can run the commands below
+inside the `db` container (e.g. `docker compose exec db ...`), which already has
+PG18 client tools installed.
+
 ### Set up database
 
 When running database commands from the db container, use `/db/` instead of `packages/db/` because the db package is mounted at the root of the container.

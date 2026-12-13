@@ -2,14 +2,15 @@
 -- PostgreSQL database dump
 --
 
-\restrict B2J6BPpXqSS0Y5oXCW1Q67XakYolBftYsAGIBEa3FWMzKpp6LvXOKPwi2b5RqSR
+\restrict 1NhQ6dr5BCmCqZL3C7pcdQ68FMFeBoyIpVb2nCTTVh9kr3UhVNO2eBjEBIjDQ0S
 
--- Dumped from database version 14.22 (Debian 14.22-1.pgdg13+1)
--- Dumped by pg_dump version 14.22 (Debian 14.22-1.pgdg13+1)
+-- Dumped from database version 18.7 (Debian 18.7-1.pgdg13+5)
+-- Dumped by pg_dump version 18.7 (Debian 18.7-1.pgdg13+5)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
@@ -883,7 +884,7 @@ ALTER SEQUENCE public.machine_gloss_id_seq OWNED BY public.machine_gloss.id;
 --
 
 CREATE TABLE public.machine_gloss_model (
-    id integer NOT NULL,
+    id integer CONSTRAINT machine_gloss_model_id_not_null1 NOT NULL,
     code text NOT NULL
 );
 
@@ -2249,5 +2250,5 @@ ALTER TABLE ONLY public.word
 -- PostgreSQL database dump complete
 --
 
-\unrestrict B2J6BPpXqSS0Y5oXCW1Q67XakYolBftYsAGIBEa3FWMzKpp6LvXOKPwi2b5RqSR
+\unrestrict 1NhQ6dr5BCmCqZL3C7pcdQ68FMFeBoyIpVb2nCTTVh9kr3UhVNO2eBjEBIjDQ0S
 

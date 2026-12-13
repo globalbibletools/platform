@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo "shared_preload_libraries = 'pg_cron'" >> /var/lib/postgresql/data/postgresql.conf
+echo "shared_preload_libraries = 'pg_cron'" >> "$PGDATA/postgresql.conf"
 
 # Required to load pg_cron
 pg_ctl restart
