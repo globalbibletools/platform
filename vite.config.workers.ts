@@ -7,10 +7,6 @@ import { nitro } from "nitro/vite";
 
 const rootDir = fileURLToPath(new URL(".", import.meta.url));
 
-// Both workers build from the same entry point tree (they share the job
-// handler registry), but they target different runtimes: the light worker is
-// an SQS-invoked Lambda handler and the heavy worker is a long-running ECS
-// poller.
 const workerEntryPoints = {
   light: "src/shared/jobs/bin/lambdaWorker.ts",
   heavy: "src/shared/jobs/bin/ecsWorker.ts",
@@ -40,12 +36,7 @@ export default defineConfig({
         ),
       },
       renderer: false,
-      // A worker has a single entry point, so skip code splitting entirely.
       inlineDynamicImports: true,
-      // nitro's default export conditions omit import/require/default, which
-      // prevents nf3 from resolving packages that only expose an `exports`
-      // map (pdfkit) and silently falls back to bundling them despite
-      // traceDeps.
       exportConditions: ["import", "require", "default"],
       traceDeps: [
         "pg",
@@ -55,8 +46,6 @@ export default defineConfig({
         "@googleapis/sheets",
       ],
       hooks: {
-        // The PDF export jobs read font files relative to the process
-        // working directory at runtime, so ship them alongside the output.
         compiled: (nitro) =>
           cpSync(
             join(rootDir, "src", "assets", "fonts"),

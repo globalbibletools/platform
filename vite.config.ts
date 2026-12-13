@@ -63,15 +63,7 @@ export default defineConfig({
     }),
     nitro({
       compressPublicAssets: true,
-      // @google-cloud/translate, @googleapis/sheets and pg all rely on
-      // runtime resolution of CommonJS requires that bundlers cannot follow,
-      // so keep them external and let nitro trace pruned copies into
-      // .output/server/node_modules instead of bundling them.
       traceDeps: ["pg", "@google-cloud/translate", "@googleapis/sheets"],
-      // Rollup's per-package chunk splitting crashes on circular ESM deps
-      // (gaxios <-> node-fetch <-> fetch-blob) that enter the module graph
-      // through the traced googleapis packages; a single server entry point
-      // avoids code splitting entirely.
       inlineDynamicImports: true,
     }),
     viteReact(),
