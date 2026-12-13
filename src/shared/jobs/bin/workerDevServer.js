@@ -21,7 +21,7 @@ const ctx = await esbuild.context({
   bundle: true,
   platform: "node",
   format: "cjs",
-  target: "node20",
+  target: "node26",
   outfile: "dist/job-worker-dev.cjs",
   sourcemap: "inline",
   define: {

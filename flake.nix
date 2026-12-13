@@ -15,7 +15,7 @@
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
             opencode
-            nodejs_22
+            nodejs_26
             typescript
             vscode-langservers-extracted
             tailwindcss-language-server
