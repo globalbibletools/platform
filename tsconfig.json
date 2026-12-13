@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "lib": ["dom", "dom.iterable", "es2022"],
+    "types": ["node", "vite/client"],
     "noEmit": true,
     "esModuleInterop": true,
     "skipLibCheck": true,

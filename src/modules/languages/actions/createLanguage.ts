@@ -34,7 +34,7 @@ export const createLanguage = createServerFn({ method: "POST" })
       if (error instanceof LanguageAlreadyExistsError) {
         logger.error("language already exists");
         // TODO: convert to error code
-        throw new Error("language_exists");
+        throw new Error("language_exists", { cause: error });
       }
 
       throw error;

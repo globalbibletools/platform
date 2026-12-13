@@ -18,8 +18,8 @@ export const VersesPreview = ({
   onClose,
 }: VersesPreviewProps) => {
   const t = useTranslations("VersesPreview");
-  let title = "";
-  let isValid = false;
+  let title: string;
+  let isValid: boolean;
   let isHebrew = false;
 
   try {
