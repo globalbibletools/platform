@@ -15,7 +15,7 @@ ENV NODE_ENV=production
 ENV PDFKIT_DATA_DIR=/var/task/data
 COPY --from=build /app/dist/job-worker-light.js ${LAMBDA_TASK_ROOT}
 COPY --from=build /app/node_modules/pdfkit/js/data /var/task/data
-COPY --from=build /app/dist/data.trie /var/task/data.trie
+COPY --from=build /app/node_modules/unicode-properties/data.trie /var/task/data.trie
 COPY --from=build /app/dist/fonts /var/task/fonts
 CMD ["job-worker-light.handler"]
 
