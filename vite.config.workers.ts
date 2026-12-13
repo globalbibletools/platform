@@ -7,12 +7,7 @@ import { nitro } from "nitro/vite";
 
 const rootDir = fileURLToPath(new URL(".", import.meta.url));
 
-const workerEntryPoints = {
-  light: "src/shared/jobs/bin/lambdaWorker.ts",
-  heavy: "src/shared/jobs/bin/ecsWorker.ts",
-} as const;
-
-type WorkerName = keyof typeof workerEntryPoints;
+type WorkerName = "light" | "heavy";
 
 const worker = process.env.WORKER as WorkerName | undefined;
 
@@ -26,7 +21,10 @@ export default defineConfig({
   plugins: [
     tsconfigPaths({ projectDiscovery: "lazy" }),
     nitro({
-      entry: workerEntryPoints[worker],
+      entry:
+        worker === "light" ?
+          "src/shared/jobs/bin/lambdaWorker.ts"
+        : "src/shared/jobs/bin/ecsWorker.ts",
       preset: worker === "light" ? "aws-lambda" : "node-server",
       output: {
         dir: join(
