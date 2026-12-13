@@ -2,22 +2,24 @@
 
 FROM node:22-slim AS build
 WORKDIR /app
-COPY package*.json .
+COPY package*.json ./
 COPY patches/ ./patches/
-RUN npm ci
+# Install scripts are unnecessary for building (better-sqlite3 ships
+# prebuilds, the googleapis packages only use them for codegen), so skip them
+# and apply the patches explicitly instead of via postinstall.
+RUN ["npm", "ci", "--ignore-scripts"]
+RUN ["npx", "patch-package"]
 COPY . .
-COPY src/assets/fonts dist/fonts/
-RUN npm run build:job-worker-light
+RUN ["npm", "run", "build:job-worker-light"]
 
 FROM public.ecr.aws/lambda/nodejs:22 AS runner
 
 ENV NODE_ENV=production
-ENV PDFKIT_DATA_DIR=/var/task/data
-COPY --from=build /app/dist/job-worker-light.js ${LAMBDA_TASK_ROOT}
-COPY --from=build /app/node_modules/pdfkit/js/data /var/task/data
-COPY --from=build /app/node_modules/unicode-properties/data.trie /var/task/data.trie
-COPY --from=build /app/dist/fonts /var/task/fonts
-CMD ["job-worker-light.handler"]
+# The nitro build bundles the worker code and traces every runtime dependency
+# (pdfkit data files, fonts, native modules) into the output directory, so a
+# plain copy is all the runtime image needs.
+COPY --from=build /app/.output/job-worker-light/server/ ${LAMBDA_TASK_ROOT}
+CMD ["index.handler"]
 
 FROM node:22-slim AS dev
 WORKDIR /app
