@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import { nitro } from "nitro/vite";
-import type { Nitro } from "nitro/types";
 
 const rootDir = fileURLToPath(new URL(".", import.meta.url));
 
@@ -19,31 +18,6 @@ const workerEntryPoints = {
 
 type WorkerName = keyof typeof workerEntryPoints;
 
-const workerPresets: Record<WorkerName, string> = {
-  light: "aws-lambda",
-  heavy: "node-server",
-};
-
-// Third-party packages that must stay external (traced into a pruned
-// node_modules next to the built entry) rather than bundled:
-// - pg is circular CommonJS internally (pg <-> pg-pool), which breaks
-//   rollup's per-package chunk splitting, and its optional pg-native require
-//   only works when it stays a real package on disk.
-// - better-sqlite3 ships native code (nitro force-externalizes it already).
-// - pdfkit resolves its standard fonts and ICC profile at runtime via
-//   `createRequire(import.meta.url)` and `__dirname`-relative reads, which
-//   only work from the real package directory.
-// - @google-cloud/translate and @googleapis/sheets rely on dynamic requires
-//   inside google-gax/protobufjs that bundlers and static analysis cannot
-//   fully follow.
-const traceDeps = [
-  "pg",
-  "better-sqlite3",
-  "pdfkit",
-  "@google-cloud/translate",
-  "@googleapis/sheets",
-];
-
 const worker = process.env.WORKER as WorkerName | undefined;
 
 if (worker !== "light" && worker !== "heavy") {
@@ -52,23 +26,12 @@ if (worker !== "light" && worker !== "heavy") {
   );
 }
 
-// The PDF export jobs read font files relative to the process working
-// directory at runtime (see resolveRequiredFontFile in
-// InterlinearPdfGenerator), so ship them alongside the built server output.
-function copyFonts(nitro: Nitro): void {
-  cpSync(
-    join(rootDir, "src", "assets", "fonts"),
-    join(nitro.options.output.serverDir, "fonts"),
-    { recursive: true },
-  );
-}
-
 export default defineConfig({
   plugins: [
     tsconfigPaths({ projectDiscovery: "lazy" }),
     nitro({
       entry: workerEntryPoints[worker],
-      preset: workerPresets[worker],
+      preset: worker === "light" ? "aws-lambda" : "node-server",
       output: {
         dir: join(
           rootDir,
@@ -76,18 +39,30 @@ export default defineConfig({
           worker === "light" ? "job-worker-light" : "job-worker-heavy",
         ),
       },
-      // Workers never render HTML.
       renderer: false,
       // A worker has a single entry point, so skip code splitting entirely.
       inlineDynamicImports: true,
       // nitro's default export conditions omit import/require/default, which
       // prevents nf3 from resolving packages that only expose an `exports`
-      // map (pdfkit, @google-cloud/translate) and silently falls back to
-      // bundling them. Add the standard conditions so traceDeps works.
+      // map (pdfkit) and silently falls back to bundling them despite
+      // traceDeps.
       exportConditions: ["import", "require", "default"],
-      traceDeps,
+      traceDeps: [
+        "pg",
+        "better-sqlite3",
+        "pdfkit",
+        "@google-cloud/translate",
+        "@googleapis/sheets",
+      ],
       hooks: {
-        compiled: copyFonts,
+        // The PDF export jobs read font files relative to the process
+        // working directory at runtime, so ship them alongside the output.
+        compiled: (nitro) =>
+          cpSync(
+            join(rootDir, "src", "assets", "fonts"),
+            join(nitro.options.output.serverDir, "fonts"),
+            { recursive: true },
+          ),
       },
     }),
   ],

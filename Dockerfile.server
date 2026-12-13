@@ -6,9 +6,6 @@ FROM base AS deps
 WORKDIR /app
 COPY package*.json ./
 COPY patches/ ./patches/
-# Install scripts are unnecessary for building (better-sqlite3 ships
-# prebuilds, the googleapis/aws packages only use them for codegen), so skip
-# them and apply the patches explicitly instead of via postinstall.
 RUN ["npm", "ci", "--ignore-scripts"]
 RUN ["npx", "patch-package"]
 
@@ -28,8 +25,6 @@ ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# All runtime dependencies (including @google-cloud/translate) are traced by
-# nitro into .output/server/node_modules, so no npm install is needed here.
 COPY --from=build --chown=app:nodejs /app/.output .
 CMD ["node", "server/index.mjs"]
 
