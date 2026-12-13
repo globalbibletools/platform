@@ -24,58 +24,59 @@ test("returns validation error if the request shape doesn't match the schema", a
   ).rejects.toThrowErrorMatchingInlineSnapshot(`
     [ZodError: [
       {
-        "code": "invalid_type",
         "expected": "string",
-        "received": "null",
+        "code": "invalid_type",
         "path": [
           "code"
         ],
-        "message": "Expected string, received null"
+        "message": "Invalid input: expected string, received null"
       },
       {
-        "code": "invalid_type",
         "expected": "string",
-        "received": "null",
+        "code": "invalid_type",
         "path": [
           "localName"
         ],
-        "message": "Expected string, received null"
+        "message": "Invalid input: expected string, received null"
       },
       {
-        "code": "invalid_type",
         "expected": "string",
-        "received": "null",
+        "code": "invalid_type",
         "path": [
           "englishName"
         ],
-        "message": "Expected string, received null"
+        "message": "Invalid input: expected string, received null"
       },
       {
-        "code": "invalid_type",
         "expected": "string",
-        "received": "null",
+        "code": "invalid_type",
         "path": [
           "font"
         ],
-        "message": "Expected string, received null"
+        "message": "Invalid input: expected string, received null"
       },
       {
-        "expected": "'ltr' | 'rtl'",
-        "received": "null",
-        "code": "invalid_type",
+        "code": "invalid_value",
+        "values": [
+          "ltr",
+          "rtl"
+        ],
         "path": [
           "textDirection"
         ],
-        "message": "Expected 'ltr' | 'rtl', received null"
+        "message": "Invalid option: expected one of \\"ltr\\"|\\"rtl\\""
       },
       {
-        "expected": "'google' | 'llm' | 'none'",
-        "received": "null",
-        "code": "invalid_type",
+        "code": "invalid_value",
+        "values": [
+          "google",
+          "llm",
+          "none"
+        ],
         "path": [
           "machineGlossStrategy"
         ],
-        "message": "Expected 'google' | 'llm' | 'none', received null"
+        "message": "Invalid option: expected one of \\"google\\"|\\"llm\\"|\\"none\\""
       }
     ]]
   `);

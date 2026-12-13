@@ -7,9 +7,14 @@ import { Worker } from "worker_threads";
 
 const pdfkitDataSource = path.resolve("node_modules/pdfkit/js/data");
 const pdfkitDataTarget = path.resolve("dist/data");
+const unicodeTrieSource = path.resolve(
+  "node_modules/unicode-properties/data.trie",
+);
+const unicodeTrieTarget = path.resolve("dist/data.trie");
 
 fs.mkdirSync(path.dirname(pdfkitDataTarget), { recursive: true });
 fs.cpSync(pdfkitDataSource, pdfkitDataTarget, { recursive: true });
+fs.cpSync(unicodeTrieSource, unicodeTrieTarget);
 
 const ctx = await esbuild.context({
   entryPoints: ["src/shared/jobs/bin/localWorker.ts"],
@@ -19,6 +24,12 @@ const ctx = await esbuild.context({
   target: "node20",
   outfile: "dist/job-worker-dev.cjs",
   sourcemap: "inline",
+  define: {
+    "import.meta.url": "__importMetaUrl",
+  },
+  banner: {
+    js: 'var __importMetaUrl = require("url").pathToFileURL(__filename).href;',
+  },
 });
 
 await ctx.watch();

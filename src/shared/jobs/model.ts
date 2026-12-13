@@ -26,7 +26,7 @@ export function createJobModel<
 }: {
   type: Type;
   queueName: JobQueueName;
-  payloadSchema: z.ZodType<Payload, z.ZodTypeDef, Input>;
+  payloadSchema: z.ZodType<Payload, Input>;
   dataSchema?: z.ZodType<Data>;
 }) {
   const resolvedDataSchema = dataSchema ?? (z.any() as z.ZodType<Data>);

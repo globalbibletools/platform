@@ -14,8 +14,10 @@ ENV NODE_ENV=production
 ENV PDFKIT_DATA_DIR=/app/data
 WORKDIR /app
 COPY package*.json .
-RUN ["npm", "install", "better-sqlite3"]
+RUN ["npm", "install", "better-sqlite3@13.2.0"]
 RUN ["rm", "package.json", "package-lock.json"]
 COPY --from=build /app/dist/ecs-worker.js ./dist/ecs-worker.js
+COPY --from=build /app/dist/data.trie ./dist/data.trie
+COPY --from=build /app/dist/data ./dist/data
 COPY --from=build /app/dist/fonts ./fonts
 CMD ["node", "dist/ecs-worker.js"]

@@ -1,7 +1,7 @@
 import { fontMap } from "@/fonts";
 import { parseVerseId } from "@/verse-utils";
 import bookKeys from "@/data/book-keys.json";
-import { BibleClient } from "@gracious.tech/fetch-client";
+import { FetchClient } from "@gracious.tech/fetch-client";
 import { useQuery } from "@tanstack/react-query";
 
 export interface TranslationReferenceProps {
@@ -10,7 +10,7 @@ export interface TranslationReferenceProps {
   language: { textDirection: string; font: string; translationIds: string[] };
 }
 
-const client = new BibleClient();
+const client = new FetchClient();
 
 export default function TranslationReference({
   className = "",
@@ -46,10 +46,10 @@ function useTranslationQuery(verseId: string, translationIds: string[]) {
       const { bookId, chapterNumber, verseNumber } = parseVerseId(verseId);
       const bookKey = bookKeys[bookId - 1].toLowerCase();
       const collection = await client.fetch_collection();
-      const translations = collection.get_translations();
+      const translations = collection.bibles.get_resources();
       for (const translationId of translationIds) {
         try {
-          const book = await collection.fetch_book(
+          const book = await collection.bibles.fetch_book(
             translationId,
             bookKey,
             "txt",

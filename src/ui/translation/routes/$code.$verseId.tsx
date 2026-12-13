@@ -28,6 +28,7 @@ import { approveAll } from "@/modules/translation/actions/approveAll";
 import { linkWords } from "@/modules/translation/actions/linkWords";
 import { unlinkPhrase } from "@/modules/translation/actions/unlinkPhrase";
 import { SystemRoleRaw } from "@/modules/users/types";
+import { GlossApprovalMethodRaw } from "@/modules/translation/types";
 
 function verseTranslationQuery(code: string, verseId: string) {
   return {
@@ -352,14 +353,20 @@ function useSanityCheck({ code, verseId }: { code: string; verseId: string }) {
 function useApproveAll({ verseId, code }: { verseId: string; code: string }) {
   const { mutate, isPending } = useMutation({
     mutationFn: async () => {
-      const phrases: Array<{ id: number; gloss: string; method?: string }> = [];
+      const phrases: Array<{
+        id: number;
+        gloss: string;
+        method?: GlossApprovalMethodRaw;
+      }> = [];
       const inputs = document.querySelectorAll("[data-phrase]");
       inputs.forEach((input) => {
         const phraseId = parseInt(
           (input as HTMLInputElement).dataset.phrase ?? "",
         );
         const gloss = (input as HTMLInputElement).value;
-        const method = (input as HTMLInputElement).dataset.method;
+        const method = (input as HTMLInputElement).dataset.method as
+          | GlossApprovalMethodRaw
+          | undefined;
 
         if (phraseId && gloss) {
           phrases.push({ id: phraseId, gloss, method });

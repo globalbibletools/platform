@@ -2,7 +2,7 @@ import { Fragment, memo, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { parseVerseId } from "@/verse-utils";
 import bookKeys from "@/data/book-keys.json";
-import { BibleClient } from "@gracious.tech/fetch-client";
+import { FetchClient } from "@gracious.tech/fetch-client";
 import { fontMap } from "@/fonts";
 import { getChapterWords } from "../serverFns/getChapterWords";
 import LoadingSpinner from "@/components/LoadingSpinner";
@@ -23,7 +23,7 @@ export interface ChapterContextPanelProps {
   };
 }
 
-const bibleClient = new BibleClient();
+const bibleClient = new FetchClient();
 
 export default function ChapterContextPanel({
   verseId,
@@ -203,10 +203,10 @@ function useChapterTranslationQuery(
     queryFn: async (): Promise<ChapterTranslationData | undefined> => {
       const bookKey = bookKeys[bookId - 1].toLowerCase();
       const collection = await bibleClient.fetch_collection();
-      const translations = collection.get_translations();
+      const translations = collection.bibles.get_resources();
       for (const translationId of translationIds) {
         try {
-          const book = await collection.fetch_book(
+          const book = await collection.bibles.fetch_book(
             translationId,
             bookKey,
             "html",
