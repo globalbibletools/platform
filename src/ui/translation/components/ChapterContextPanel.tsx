@@ -211,19 +211,21 @@ const ChapterHtml = memo(function ChapterHtml({
   chapterNumber: number;
   verseNumber: number;
 }) {
-  const sanitized = useMemo(() => DOMPurify.sanitize(html), [html]);
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  // Sanitize and wrap verse content in a single useMemo. The library's raw
+  // HTML only has <sup data-v> verse markers — we wrap the content nodes
+  // following each marker in <span data-v> so they can be targeted for
+  // highlighting. Doing this on a detached DOM fragment (rather than via
+  // useEffect on the live DOM) means React's innerHTML reconciliation can
+  // never discard the wrappers.
+  const wrappedHtml = useMemo(() => {
+    const sanitized = DOMPurify.sanitize(html);
+    const temp = document.createElement("div");
+    temp.innerHTML = sanitized;
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    // The library's raw HTML has sup[data-v] verse number markers but no span[data-v]
-    // content wrappers. Build them manually: for each paragraph, group content nodes
-    // after each verse marker into a span with the same data-v value.
-    container.querySelectorAll("p").forEach((p) => {
-      let currentVerseId = "";
-      let wrapper: HTMLSpanElement | null = null;
+    let currentVerseId = "";
+    let wrapper: HTMLSpanElement | null = null;
+    temp.querySelectorAll("p").forEach((p) => {
+      wrapper = null;
       Array.from(p.childNodes).forEach((child) => {
         if (
           child.nodeType === Node.ELEMENT_NODE &&
@@ -245,23 +247,30 @@ const ChapterHtml = memo(function ChapterHtml({
       });
     });
 
-    // Clear previous highlight and apply to current verse.
+    return temp.innerHTML;
+  }, [html]);
+
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  // Highlight and scroll to the current verse whenever it or the HTML changes.
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
     container
       .querySelectorAll("span.fb-current-verse")
       .forEach((el) => el.classList.remove("fb-current-verse"));
     const verseKey = `${chapterNumber}:${verseNumber}`;
-    const currentSpan = container.querySelector(
-      `span[data-v="${verseKey}"]`,
-    );
-    currentSpan?.classList.add("fb-current-verse");
-    currentSpan?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [sanitized, chapterNumber, verseNumber]);
+    const verseSpans = container.querySelectorAll(`span[data-v="${verseKey}"]`);
+    verseSpans.forEach((el) => el.classList.add("fb-current-verse"));
+    verseSpans[0]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [wrappedHtml, chapterNumber, verseNumber]);
 
   return (
     <div
       ref={containerRef}
       className="fetch-bible"
-      dangerouslySetInnerHTML={{ __html: sanitized }}
+      dangerouslySetInnerHTML={{ __html: wrappedHtml }}
     />
   );
 });
