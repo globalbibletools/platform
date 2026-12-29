@@ -217,7 +217,7 @@ function TranslationRoute() {
 
     window.addEventListener("keydown", keydownCallback);
     return () => window.removeEventListener("keydown", keydownCallback);
-  }, []);
+  }, [data.phrases, data.words, dispatch]);
 
   return (
     <>
@@ -365,8 +365,7 @@ function useApproveAll({ verseId, code }: { verseId: string; code: string }) {
         );
         const gloss = (input as HTMLInputElement).value;
         const method = (input as HTMLInputElement).dataset.method as
-          | GlossApprovalMethodRaw
-          | undefined;
+          GlossApprovalMethodRaw | undefined;
 
         if (phraseId && gloss) {
           phrases.push({ id: phraseId, gloss, method });

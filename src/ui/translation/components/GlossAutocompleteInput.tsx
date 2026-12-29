@@ -4,6 +4,7 @@ import {
   GlossApprovalMethodRaw,
   GlossStateRaw,
 } from "@/modules/translation/types";
+import { mergeRefs } from "@/utils/merge-refs";
 import { useTextWidth } from "@/utils/text-width";
 import {
   ComponentProps,
@@ -176,6 +177,7 @@ function Input({
   state,
   dir,
   dispatch,
+  ref,
   ...props
 }: {
   right?: boolean;
@@ -254,7 +256,7 @@ function Input({
       <div className="relative">
         <textarea
           {...props}
-          ref={inputRef}
+          ref={mergeRefs(inputRef, ref ?? null)}
           dir={dir}
           wrap="off"
           className={`
